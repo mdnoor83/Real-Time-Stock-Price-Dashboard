@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Real-Time Stock Forecast Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  }
+  .glass {
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+</style>
+
+</head>
+
+<body class="min-h-screen text-slate-900 p-6">
+
+<!-- Header -->
+<header class="max-w-6xl mx-auto mb-8">
+  <h1 class="text-4xl font-bold">📈 Real-Time Stock Forecast Dashboard</h1>
+  <p class="text-slate-600 text-sm mt-1">
+    LSTM-based stock prediction • Interactive dashboard • Plotly-inspired layout
+  </p>
+</header>
+
+<!-- KPI Cards -->
+<section class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+
+  <!-- Card 1 -->
+  <div class="glass rounded-2xl p-4 shadow border border-white">
+    <p class="text-xs text-indigo-500 uppercase">Current Price</p>
+    <h2 class="text-3xl font-semibold" id="livePrice">₹ 1,820.43</h2>
+    <p class="text-xs text-emerald-600 mt-1">+2.14% Today</p>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="glass rounded-2xl p-4 shadow border border-white">
+    <p class="text-xs text-indigo-500 uppercase">LSTM Forecast</p>
+    <h2 class="text-3xl font-semibold" id="forecastPrice">₹ 1,855.67</h2>
+    <p class="text-xs text-slate-500 mt-1">Predicted for next interval</p>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="glass rounded-2xl p-4 shadow border border-white">
+    <p class="text-xs text-indigo-500 uppercase">Volatility Index</p>
+    <h2 class="text-3xl font-semibold">Low</h2>
+    <p class="text-xs text-emerald-600 mt-1">Stable Market</p>
+  </div>
+
+  <!-- Card 4 -->
+  <div class="glass rounded-2xl p-4 shadow border border-white">
+    <p class="text-xs text-indigo-500 uppercase">Trend</p>
+    <h2 class="text-3xl font-semibold text-indigo-600">Bullish ↑</h2>
+    <p class="text-xs text-slate-500 mt-1">LSTM indicates upward movement</p>
+  </div>
+
+</section>
+
+<!-- Main Chart & Watchlist -->
+<section class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+  <!-- Left Section -->
+  <div class="glass rounded-2xl p-5 shadow border border-white lg:col-span-2">
+    <h2 class="text-xl font-semibold mb-2">Stock Price & LSTM Forecast (Sample View)</h2>
+    <p class="text-xs text-slate-600 mb-3">
+      This Plotly-style chart shows the live stock line along with the LSTM predicted price.
+    </p>
+
+    <!-- Chart Placeholder -->
+    <div
+      class="bg-white border border-slate-200 rounded-xl h-80 flex items-center justify-center text-slate-400 text-sm"
+    >
+      📊 Stock Price Chart Rendering...
+      <br>
+      (In real system this updates every 30 sec via backend API)
+    </div>
+  </div>
+
+  <!-- Watchlist -->
+  <div class="glass rounded-2xl p-5 shadow border border-white">
+    <h2 class="text-lg font-semibold mb-3">Watchlist</h2>
+
+    <div class="space-y-3 text-sm">
+
+      <!-- Stock 1 -->
+      <div class="bg-white/70 border border-slate-200 rounded-xl p-3 flex justify-between">
+        <div>
+          <p class="font-semibold">AAPL</p>
+          <p class="text-xs text-slate-500">Apple Inc.</p>
+        </div>
+        <div class="text-right">
+          <p class="font-semibold">₹ 1,820</p>
+          <p class="text-xs text-emerald-600">+1.8%</p>
+        </div>
+      </div>
+
+      <!-- Stock 2 -->
+      <div class="bg-white/70 border border-slate-200 rounded-xl p-3 flex justify-between">
+        <div>
+          <p class="font-semibold">TSLA</p>
+          <p class="text-xs text-slate-500">Tesla Motors</p>
+        </div>
+        <div class="text-right">
+          <p class="font-semibold">₹ 1,094</p>
+          <p class="text-xs text-rose-600">-0.7%</p>
+        </div>
+      </div>
+
+      <!-- Stock 3 -->
+      <div class="bg-white/70 border border-slate-200 rounded-xl p-3 flex justify-between">
+        <div>
+          <p class="font-semibold">MSFT</p>
+          <p class="text-xs text-slate-500">Microsoft</p>
+        </div>
+        <div class="text-right">
+          <p class="font-semibold">₹ 2,210</p>
+          <p class="text-xs text-emerald-600">+0.9%</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- Model Explanation Section -->
+<section class="max-w-6xl mx-auto mt-8 glass rounded-2xl p-6 border border-white shadow">
+  <h2 class="text-xl font-semibold mb-3">How the LSTM Forecast Works</h2>
+
+  <ul class="text-sm text-slate-700 space-y-2">
+    <li>✔ Collects last 60 intervals of prices using Yahoo Finance API</li>
+    <li>✔ Scales data using MinMaxScaler</li>
+    <li>✔ Feeds sequence into trained LSTM model</li>
+    <li>✔ Predicts next closing price</li>
+    <li>✔ Dashboard fetches prediction every 30 sec via API</li>
+  </ul>
+
+  <p class="text-xs text-slate-500 mt-3">
+    Full backend: Python (LSTM + FastAPI) → Frontend: Plotly Dash / React / HTML
+  </p>
+</section>
+
+<!-- Footer -->
+<footer class="max-w-6xl mx-auto text-center mt-10 text-xs text-slate-500">
+  Prototype created for internal demonstration • Real-time features simulated
+</footer>
+
+</body>
+
+</html>
